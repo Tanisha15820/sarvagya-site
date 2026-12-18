@@ -1,0 +1,421 @@
+.expertise {
+    --exp-bg: #020714;
+    --exp-navy: #06142e;
+    --exp-blue: #1d7dfa;
+    --exp-cyan: #22d3ee;
+    --exp-aqua: #5ffbf1;
+    --exp-text: #f8fafc;
+    --exp-muted: #cbd5e1;
+    position: relative;
+    height: 420vh;
+    background: var(--exp-bg);
+    font-family: "Plus Jakarta Sans", "Sora", system-ui, -apple-system, sans-serif;
+    color: var(--exp-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+.expertise *,
+.expertise *::before,
+.expertise *::after {
+    box-sizing: border-box;
+}
+
+.expertise .stage {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
+    perspective: 1500px;
+    background:
+        radial-gradient(85% 58% at 50% 14%, rgba(20, 92, 210, 0.28) 0%, rgba(7, 23, 58, 0.45) 45%, transparent 78%),
+        radial-gradient(55% 45% at 15% 82%, rgba(34, 211, 238, 0.1) 0%, transparent 70%),
+        radial-gradient(55% 45% at 85% 78%, rgba(29, 125, 250, 0.14) 0%, transparent 70%),
+        linear-gradient(180deg, #020714 0%, #040d21 55%, #020714 100%);
+}
+
+/* Subtle top hairline divider connecting smoothly from Services */
+.expertise .stage::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(88%, 1152px);
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.32), transparent);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Minimal dark ambient tech grid floor */
+.expertise .exp-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 15%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 45%, #000 15%, transparent 80%);
+    pointer-events: none;
+}
+
+/* Heading matching Hero & Services typography and pill hierarchy */
+.expertise h2 {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 4.5vh;
+    margin: 0;
+    padding: 0 16px;
+    text-align: center;
+    font-weight: 800;
+    font-size: clamp(2.4rem, 7.6vw, 6.2rem);
+    letter-spacing: 0.06em;
+    line-height: 1.05;
+    will-change: transform, opacity;
+    z-index: 5;
+}
+
+.expertise h2 .exp-title-text {
+    display: inline-block;
+    background: linear-gradient(180deg, #ffffff 18%, #bae6fd 72%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 28px rgba(34, 211, 238, 0.24));
+}
+
+.expertise h2 small {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 auto 1.6vh;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    background: rgba(7, 23, 52, 0.8);
+    box-shadow:
+        0 0 22px rgba(34, 211, 238, 0.16),
+        inset 0 1px 1px rgba(165, 243, 252, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: clamp(0.68rem, 1.05vw, 0.82rem);
+    font-weight: 600;
+    color: #bae6fd;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.expertise h2 small::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #3bf6ff;
+    box-shadow: 0 0 10px 2px rgba(59, 246, 255, 0.85);
+    animation: expDotPulse 2.6s ease-in-out infinite;
+}
+
+.expertise h2 .exp-eyebrow-wrap {
+    display: block;
+}
+
+@keyframes expDotPulse {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.85;
+    }
+    50% {
+        transform: scale(1.22);
+        opacity: 1;
+    }
+}
+
+/* Sweeping neon cyan & electric-blue energy arcs */
+.expertise .arc {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.expertise .arc path {
+    fill: none;
+    stroke: url(#expArcBlue);
+    stroke-width: 14;
+    stroke-linecap: round;
+    opacity: 0.42;
+    filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.45));
+}
+
+.expertise .arc path.g {
+    stroke: url(#expArcCyan);
+    stroke-width: 2.5;
+    opacity: 0.85;
+    filter: drop-shadow(0 0 10px rgba(95, 251, 241, 0.75));
+}
+
+/* 3D Scroll-Driven Card Container */
+.expertise .card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: var(--w);
+    height: calc(var(--w) * 1.38);
+    margin: calc(var(--w) * -0.69) 0 0 calc(var(--w) * -0.5);
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+/* Inner Hover Wrapper (decoupled from scroll transform on .card) */
+.expertise .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.expertise .card:hover .card-inner {
+    transform: translateY(-8px) scale(1.028);
+}
+
+.expertise .face {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transition:
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+/* Card Back: Futuristic Dark Holographic Tech Emblem */
+.expertise .back {
+    transform: rotateY(180deg);
+    background: linear-gradient(155deg, #0c234d 0%, #06132b 58%, #030918 100%);
+    border: 1.5px solid rgba(56, 189, 248, 0.48);
+    box-shadow:
+        0 20px 44px rgba(2, 6, 18, 0.78),
+        inset 0 1px 1px rgba(186, 238, 255, 0.3),
+        0 0 26px rgba(0, 180, 255, 0.22);
+}
+
+.expertise .back svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Card Front: Modern Dark Glassmorphism Expertise Card */
+.expertise .front {
+    background:
+        radial-gradient(110% 60% at 50% 0%, rgba(34, 211, 238, 0.14) 0%, transparent 62%),
+        linear-gradient(160deg, rgba(13, 35, 76, 0.88) 0%, rgba(7, 19, 44, 0.94) 52%, rgba(3, 10, 25, 0.98) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    box-shadow:
+        0 22px 48px rgba(2, 6, 18, 0.78),
+        inset 0 1px 1px rgba(186, 238, 255, 0.28),
+        0 0 24px rgba(0, 180, 255, 0.12);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    padding: 8% 8.5%;
+    display: flex;
+    flex-direction: column;
+    color: var(--exp-text);
+}
+
+.expertise .card:hover .front {
+    border-color: rgba(56, 235, 255, 0.8);
+    box-shadow:
+        0 28px 56px rgba(2, 8, 24, 0.88),
+        inset 0 1px 2px rgba(205, 248, 255, 0.45),
+        0 0 36px rgba(34, 211, 238, 0.34);
+}
+
+.expertise .front header,
+.expertise .front footer {
+    display: flex;
+    justify-content: space-between;
+}
+
+.expertise .front header {
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.expertise .front footer {
+    align-items: center;
+    padding-top: calc(var(--w) * 0.03);
+    border-top: 1px solid rgba(56, 189, 248, 0.16);
+}
+
+.expertise .exp-card-index {
+    display: block;
+    font-size: calc(var(--w) * 0.044);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: #38d9f5;
+    margin-bottom: calc(var(--w) * 0.015);
+}
+
+.expertise .front h3 {
+    margin: 0;
+    font-weight: 700;
+    font-size: calc(var(--w) * 0.082);
+    letter-spacing: 0.03em;
+    color: #ffffff;
+    line-height: 1.15;
+}
+
+.expertise .glyph {
+    width: calc(var(--w) * 0.1);
+    height: calc(var(--w) * 0.1);
+    fill: #22d3ee;
+    filter: drop-shadow(0 0 8px rgba(34, 211, 238, 0.55));
+    flex-shrink: 0;
+}
+
+/* Unique Futuristic Category Illustration Banner */
+.expertise .exp-visual-banner {
+    margin-top: calc(var(--w) * 0.045);
+    height: calc(var(--w) * 0.25);
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    background: linear-gradient(135deg, rgba(6, 22, 52, 0.85) 0%, rgba(12, 42, 92, 0.45) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.expertise .card:hover .exp-visual-banner {
+    border-color: rgba(95, 251, 241, 0.5);
+    box-shadow: inset 0 0 18px rgba(34, 211, 238, 0.18);
+}
+
+.expertise .exp-visual-svg {
+    width: 78%;
+    height: 78%;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.expertise .card:hover .exp-visual-svg {
+    transform: scale(1.06);
+}
+
+.expertise .front ul {
+    list-style: none;
+    margin: calc(var(--w) * 0.05) 0 0;
+    padding: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.expertise .front li {
+    position: relative;
+    padding: calc(var(--w) * 0.03) 0 calc(var(--w) * 0.03) calc(var(--w) * 0.065);
+    font-size: calc(var(--w) * 0.05);
+    font-weight: 500;
+    color: #dbeafe;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.14);
+    line-height: 1.25;
+    transition: color 0.25s ease;
+}
+
+.expertise .front li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(var(--w) * 0.022);
+    height: calc(var(--w) * 0.022);
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+}
+
+.expertise .card:hover .front li {
+    color: #ffffff;
+}
+
+.expertise .front li:last-child {
+    border-bottom: 0;
+}
+
+.expertise .front footer .glyph {
+    width: calc(var(--w) * 0.075);
+    height: calc(var(--w) * 0.075);
+    fill: #38bdf8;
+    opacity: 0.85;
+}
+
+.expertise .front footer span {
+    transform: rotate(180deg);
+    font-size: calc(var(--w) * 0.058);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: rgba(125, 211, 252, 0.72);
+}
+
+/* Neon Cyan Right Scroll Progress Bar */
+.expertise .bar {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 3px;
+    height: 76px;
+    margin-top: -38px;
+    background: rgba(56, 189, 248, 0.2);
+    border-radius: 999px;
+    z-index: 25;
+}
+
+.expertise .bar i {
+    display: block;
+    width: 100%;
+    height: 22px;
+    background: linear-gradient(180deg, #5ffbf1 0%, #22d3ee 100%);
+    box-shadow: 0 0 12px rgba(34, 211, 238, 0.85);
+    border-radius: 999px;
+}
+
+@media (max-width: 819px) {
+    .expertise h2 {
+        top: 3vh;
+    }
+
+    .expertise .bar {
+        right: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .expertise {
+        height: auto;
+    }
+
+    .expertise .stage {
+        position: relative;
+        min-height: 100vh;
+    }
+
+    .expertise h2 small::before {
+        animation: none;
+    }
+
+    .expertise .card:hover .card-inner {
+        transform: none;
+    }
+}

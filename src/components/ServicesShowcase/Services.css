@@ -1,0 +1,221 @@
+/* Scoped styles and animations exclusively for the new ServicesShowcase section */
+.sarvagya-services-v2,
+.sarvagya-services-v2 *,
+.sarvagya-services-v2 *::before,
+.sarvagya-services-v2 *::after {
+  box-sizing: border-box;
+}
+
+.sarvagya-services-v2 {
+  font-family: "Plus Jakarta Sans", "Sora", system-ui, -apple-system, sans-serif;
+  color: #f8fafc;
+  -webkit-font-smoothing: antialiased;
+}
+
+.sarvagya-services-v2 h2,
+.sarvagya-services-v2 h3,
+.sarvagya-services-v2 p {
+  margin: 0;
+}
+
+.sarvagya-services-v2 button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Scroll-triggered entrance reveal */
+.svc-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.72s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.72s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--svc-delay, 0ms);
+}
+
+.svc-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Glassmorphism Service Card matching dark neon reference */
+.svc-glass-card {
+  position: relative;
+  background: linear-gradient(
+    135deg,
+    rgba(13, 35, 74, 0.56) 0%,
+    rgba(7, 19, 44, 0.78) 55%,
+    rgba(4, 11, 28, 0.9) 100%
+  );
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow:
+    0 16px 38px rgba(2, 6, 18, 0.62),
+    inset 0 1px 1px rgba(165, 243, 252, 0.2),
+    0 0 22px rgba(0, 180, 255, 0.08);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.34s ease,
+    box-shadow 0.34s ease;
+}
+
+.svc-glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(56, 235, 255, 0.72);
+  box-shadow:
+    0 22px 48px rgba(2, 8, 24, 0.78),
+    inset 0 1px 2px rgba(205, 248, 255, 0.38),
+    0 0 32px rgba(34, 211, 238, 0.28);
+}
+
+/* Floating glass icon tiles around the 3D globe */
+.svc-globe-tile {
+  background: linear-gradient(
+    145deg,
+    rgba(16, 48, 102, 0.55) 0%,
+    rgba(7, 21, 50, 0.78) 100%
+  );
+  border: 1px solid rgba(96, 195, 255, 0.42);
+  box-shadow:
+    0 14px 32px rgba(2, 8, 24, 0.7),
+    inset 0 1px 1px rgba(186, 238, 255, 0.38),
+    0 0 22px rgba(0, 196, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.svc-globe-tile:hover {
+  border-color: rgba(103, 232, 249, 0.85);
+  box-shadow:
+    0 18px 36px rgba(2, 8, 24, 0.82),
+    0 0 30px rgba(34, 211, 238, 0.42);
+}
+
+/* Smooth ambient animations */
+@keyframes svcGlobeFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes svcTileFloatA {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(-0.5deg);
+  }
+}
+
+@keyframes svcTileFloatB {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.5deg);
+  }
+}
+
+@keyframes svcThumbFloat {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes svcOrbitFlow {
+  0% {
+    stroke-dashoffset: 260;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes svcDotPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 10px 2px rgba(59, 246, 255, 0.75);
+  }
+  50% {
+    transform: scale(1.2);
+    box-shadow: 0 0 18px 5px rgba(59, 246, 255, 1);
+  }
+}
+
+.svc-globe-float {
+  animation: svcGlobeFloat 5.6s ease-in-out infinite;
+  will-change: transform;
+}
+
+.svc-tile-float-a {
+  animation: svcTileFloatA 5.2s ease-in-out infinite;
+  will-change: transform;
+}
+
+.svc-tile-float-b {
+  animation: svcTileFloatB 6s ease-in-out -1.5s infinite;
+  will-change: transform;
+}
+
+.svc-tile-float-c {
+  animation: svcTileFloatA 5.8s ease-in-out -2.4s infinite;
+  will-change: transform;
+}
+
+.svc-tile-float-d {
+  animation: svcTileFloatB 6.4s ease-in-out -0.9s infinite;
+  will-change: transform;
+}
+
+.svc-thumb-float {
+  animation: svcThumbFloat var(--thumb-dur, 5.2s) ease-in-out
+    var(--thumb-delay, 0s) infinite;
+  will-change: transform;
+}
+
+.svc-orbit-streak {
+  stroke-dasharray: 28 232;
+  animation: svcOrbitFlow 7s linear infinite;
+}
+
+.svc-dot-pulse {
+  animation: svcDotPulse 2.6s ease-in-out infinite;
+}
+
+/* Accessibility: honor prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .svc-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .svc-globe-float,
+  .svc-tile-float-a,
+  .svc-tile-float-b,
+  .svc-tile-float-c,
+  .svc-tile-float-d,
+  .svc-thumb-float,
+  .svc-orbit-streak,
+  .svc-dot-pulse {
+    animation: none !important;
+  }
+}

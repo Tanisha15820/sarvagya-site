@@ -1,0 +1,418 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@layer theme, base, components, utilities;
+
+/* Scope base resets strictly inside .sarvagya-hero so existing sections remain 100% untouched */
+@layer base {
+
+  .sarvagya-hero,
+  .sarvagya-hero *,
+  .sarvagya-hero *::before,
+  .sarvagya-hero *::after {
+    box-sizing: border-box;
+    border: 0 solid rgba(56, 189, 248, 0.2);
+  }
+
+  .sarvagya-hero {
+    font-family: "Plus Jakarta Sans", "Sora", system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .sarvagya-hero h1,
+  .sarvagya-hero h2,
+  .sarvagya-hero h3,
+  .sarvagya-hero h4,
+  .sarvagya-hero p,
+  .sarvagya-hero ul,
+  .sarvagya-hero li {
+    margin: 0;
+    padding: 0;
+  }
+
+  .sarvagya-hero ul {
+    list-style: none;
+  }
+
+  .sarvagya-hero a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .sarvagya-hero button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .sarvagya-hero img,
+  .sarvagya-hero svg,
+  .sarvagya-hero canvas {
+    display: block;
+  }
+}
+
+/* Entrance animations */
+@keyframes heroNavSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroLineReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heroScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Card directional entrances */
+@keyframes cardEnterTopLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-44px, -32px, 0) scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cardEnterTopRight {
+  from {
+    opacity: 0;
+    transform: translate3d(44px, -32px, 0) scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cardEnterBottomLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-44px, 32px, 0) scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cardEnterBottomRight {
+  from {
+    opacity: 0;
+    transform: translate3d(44px, 32px, 0) scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Continuous ambient motions */
+@keyframes logoFloat {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-13px);
+  }
+}
+
+@keyframes floatCardA {
+
+  0%,
+  100% {
+    transform: perspective(900px) rotateY(14deg) rotateX(4deg) rotateZ(-4deg) translateY(0px);
+  }
+
+  50% {
+    transform: perspective(900px) rotateY(16deg) rotateX(6deg) rotateZ(-3deg) translateY(-10px);
+  }
+}
+
+@keyframes floatCardB {
+
+  0%,
+  100% {
+    transform: perspective(900px) rotateY(-14deg) rotateX(4deg) rotateZ(4deg) translateY(0px);
+  }
+
+  50% {
+    transform: perspective(900px) rotateY(-16deg) rotateX(2deg) rotateZ(5deg) translateY(-12px);
+  }
+}
+
+@keyframes floatCardC {
+
+  0%,
+  100% {
+    transform: perspective(900px) rotateY(12deg) rotateX(-3deg) rotateZ(-3deg) translateY(0px);
+  }
+
+  50% {
+    transform: perspective(900px) rotateY(14deg) rotateX(-1deg) rotateZ(-2deg) translateY(-9px);
+  }
+}
+
+@keyframes floatCardD {
+
+  0%,
+  100% {
+    transform: perspective(900px) rotateY(-13deg) rotateX(-3deg) rotateZ(4deg) translateY(0px);
+  }
+
+  50% {
+    transform: perspective(900px) rotateY(-15deg) rotateX(-5deg) rotateZ(3deg) translateY(-11px);
+  }
+}
+
+@keyframes beamPulse {
+
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scaleY(1);
+  }
+
+  50% {
+    opacity: 0.9;
+    transform: scaleY(1.06);
+  }
+}
+
+@keyframes ringSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ringSpinReverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes energyLineFlow {
+  0% {
+    stroke-dashoffset: 240;
+  }
+
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scrollChevronBob {
+
+  0%,
+  100% {
+    transform: translateY(-2px);
+    opacity: 0.65;
+  }
+
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
+/* Helper classes */
+.hero-nav-enter {
+  animation: heroNavSlide 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-fade-up {
+  animation: heroFadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-line-reveal {
+  animation: heroLineReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-visual-enter {
+  animation: heroScaleIn 0.95s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+.hero-logo-float {
+  animation: logoFloat 5.2s ease-in-out infinite;
+}
+
+.hero-card-enter-tl {
+  animation: cardEnterTopLeft 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.hero-card-enter-tr {
+  animation: cardEnterTopRight 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.42s both;
+}
+
+.hero-card-enter-bl {
+  animation: cardEnterBottomLeft 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.54s both;
+}
+
+.hero-card-enter-br {
+  animation: cardEnterBottomRight 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.66s both;
+}
+
+.hero-card-float-a {
+  animation: floatCardA 5.6s ease-in-out infinite;
+}
+
+.hero-card-float-b {
+  animation: floatCardB 6.4s ease-in-out -1.4s infinite;
+}
+
+.hero-card-float-c {
+  animation: floatCardC 5.9s ease-in-out -2.6s infinite;
+}
+
+.hero-card-float-d {
+  animation: floatCardD 6.8s ease-in-out -0.9s infinite;
+}
+
+.hero-glass-card {
+  background: linear-gradient(145deg,
+      rgba(22, 58, 118, 0.46) 0%,
+      rgba(9, 25, 56, 0.68) 55%,
+      rgba(6, 16, 38, 0.8) 100%);
+  border: 1px solid rgba(96, 195, 255, 0.34);
+  box-shadow:
+    0 18px 40px rgba(2, 8, 23, 0.68),
+    inset 0 1px 1px rgba(186, 238, 255, 0.38),
+    0 0 24px rgba(0, 180, 255, 0.16);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.hero-glass-card:hover {
+  border-color: rgba(56, 235, 255, 0.78);
+  box-shadow:
+    0 22px 48px rgba(2, 10, 28, 0.8),
+    inset 0 1px 2px rgba(205, 248, 255, 0.6),
+    0 0 32px rgba(34, 211, 238, 0.38);
+  transform: perspective(900px) rotateY(0deg) rotateX(0deg) rotateZ(0deg) translateY(-8px) scale(1.04) !important;
+}
+
+.hero-beam-pulse {
+  animation: beamPulse 4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.hero-ring-spin {
+  animation: ringSpinSlow 26s linear infinite;
+  transform-origin: center;
+}
+
+.hero-ring-spin-reverse {
+  animation: ringSpinReverse 34s linear infinite;
+  transform-origin: center;
+}
+
+.hero-energy-line {
+  stroke-dasharray: 18 222;
+  animation: energyLineFlow 7.5s linear infinite;
+}
+
+.hero-scroll-bob {
+  animation: scrollChevronBob 2s ease-in-out infinite;
+}
+
+/* Mobile adjustments for 3D floating cards so they sit cleanly without overflow */
+@media (max-width: 639px) {
+
+  .hero-card-float-a,
+  .hero-card-float-b,
+  .hero-card-float-c,
+  .hero-card-float-d {
+    animation-duration: 6s;
+  }
+}
+
+/* Accessibility: honor reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-nav-enter,
+  .hero-fade-up,
+  .hero-line-reveal,
+  .hero-visual-enter,
+  .hero-logo-float,
+  .hero-card-enter-tl,
+  .hero-card-enter-tr,
+  .hero-card-enter-bl,
+  .hero-card-enter-br,
+  .hero-card-float-a,
+  .hero-card-float-b,
+  .hero-card-float-c,
+  .hero-card-float-d,
+  .hero-beam-pulse,
+  .hero-ring-spin,
+  .hero-ring-spin-reverse,
+  .hero-energy-line,
+  .hero-scroll-bob {
+    animation: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+  }
+}
